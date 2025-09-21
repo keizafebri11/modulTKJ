@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modul Praktikum ASJ - Menghubungkan Linux Debian 10 dengan Windows 7 di VirtualBox</title>
+<style>  
+    body {  
+      font-family: Arial, sans-serif;  
+      margin: 20px;  
+      line-height: 1.6;  
+    }  
+    h1, h2, h3 {  
+      color: #2c3e50;  
+    }  
+    pre, code {  
+      background: #f4f4f4;  
+      padding: 8px;  
+      display: block;  
+      overflow-x: auto;  
+      border-radius: 5px;  
+    }  
+    table {  
+      width: 100%;  
+      border-collapse: collapse;  
+      margin: 15px 0;  
+    }  
+    table, th, td {  
+      border: 1px solid #333;  
+    }  
+    th, td {  
+      padding: 8px;  
+      text-align: left;  
+    }  
+    @media (max-width: 600px) {  
+      body {  
+        margin: 10px;  
+        font-size: 14px;  
+      }  
+      table, th, td {  
+        font-size: 12px;  
+      }  
+    }  
+  
+/* Reset layout agar tidak ada scroll horizontal */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* cegah scroll horizontal */
+}
+
+/* Konten utama */
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  padding: 20px;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* Heading */
+h1, h2, h3 {
+  color: #2c3e50;
+  word-wrap: break-word;
+}
+
+/* Code block dan pre */
+pre, code {
+  background: #f4f4f4;
+  padding: 10px;
+  display: block;
+  overflow-x: auto; /* tetap bisa scroll kalau kodenya panjang */
+  border-radius: 5px;
+  white-space: pre-wrap; /* biar wrap di mobile */
+  word-break: break-word;
+}
+
+/* Tabel responsif */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto; /* hanya tabel yg bisa scroll */
+  -webkit-overflow-scrolling: touch;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+}
+table, th, td {
+  border: 1px solid #333;
+}
+th, td {
+  padding: 8px;
+  text-align: left;
+}
+
+/* Responsif di HP */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+    font-size: 14px;
+  }
+  table, th, td {
+    font-size: 12px;
+  }
+  h1 { font-size: 20px; }
+  h2 { font-size: 18px; }
+  h3 { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<h1>📘 Modul Praktikum ASJ</h1>
+<h2>Menghubungkan Linux Debian 10 dengan Windows 7 di VirtualBox</h2>
+<p><b>Mata Pelajaran:</b> Administrasi Sistem Jaringan (ASJ)<br/>
+<b>Kelas:</b> XI TKJ<br/>
+<b>Tujuan:</b> Siswa mampu membuat dan mengkonfigurasi VM Debian 10 dan Windows 7 di VirtualBox sehingga bisa saling berkomunikasi menggunakan ping.</p>
+<h2>🔹 Kompetensi Dasar</h2>
+<ul>
+<li>Menjelaskan cara instalasi Linux Debian 10 di VirtualBox.</li>
+<li>Menjelaskan cara instalasi Windows 7 di VirtualBox.</li>
+<li>Mengatur konfigurasi jaringan VirtualBox (Bridge &amp; Internal).</li>
+<li>Menguji konektivitas jaringan antar VM.</li>
+</ul>
+<h2>🔹 Topologi</h2>
+<pre>  
+   [Debian 10] ←→ [VirtualBox Internal Network] ←→ [Windows 7]  
+     enp0s3 = Bridge (DHCP)  
+     enp0s8 = 192.168.10.10/24  
+  </pre>
+<h2>🔹 Langkah Kerja</h2>
+<h3>1. Membuat VM Debian 10</h3>
+<ol>
+<li>Buka VirtualBox → klik <b>New</b>.</li>
+<li>Name: <b>Debian-10</b>, Type: Linux, Version: Debian (64-bit) → Next.</li>
+<li>RAM: 1024 MB → Next.</li>
+<li>Create Virtual Hard Disk (10 GB, VDI, Dynamically allocated) → Finish.</li>
+<li>Masuk ke <b>Settings → Network</b>:  
+      <ul>
+<li>Adapter 1: <b>Bridged Adapter</b> (ke Wi-Fi/LAN host).</li>
+<li>Adapter 2: <b>Internal Network</b>, Name: <b>LabNet</b>.</li>
+</ul>
+</li>
+<li>Start VM → mount ISO Debian 10 → install Debian 10 (pilih bahasa, zona waktu, partisi otomatis, set root password, user, desktop environment).</li>
+</ol>
+<h3>2. Konfigurasi Debian 10</h3>
+<ol>
+<li>Login sebagai root:  
+      <pre><code>su -</code></pre>
+</li>
+<li>Masukkan DVD 1 Debian ke VirtualBox → tekan Enter di jendela VM.</li>
+<li>Install paket net-tools:  
+      <pre><code>apt-get install net-tools</code></pre>
+</li>
+<li>Edit file konfigurasi jaringan:  
+      <pre><code>nano /etc/network/interfaces</code></pre>  
+      Isi lengkap:  
+      <pre><code>  
+# Loopback  
+auto lo  
+iface lo inet loopback  
+  
+# Adapter 1 - Bridged (ke Wi-Fi/LAN host)  
+auto enp0s3  
+iface enp0s3 inet dhcp  
+  
+# Adapter 2 - Internal Network  
+auto enp0s8  
+iface enp0s8 inet static  
+  address 192.168.10.10  
+  netmask 255.255.255.0  
+      </code></pre>
+</li>
+<li>Simpan (Ctrl+O, Enter, Ctrl+X), lalu restart jaringan:  
+      <pre><code>/etc/init.d/networking restart</code></pre>
+</li>
+<li>Cek IP:  
+      <pre><code>ifconfig</code></pre>
+</li>
+</ol>
+<h3>3. Membuat VM Windows 7</h3>
+<ol>
+<li>Buka VirtualBox → New → Name: <b>Win7-Client</b> → Type: Microsoft Windows → Version: Windows 7 (64-bit).</li>
+<li>RAM: 1024 MB → Next.</li>
+<li>Disk: 20 GB → Finish.</li>
+<li>Settings → Network → Adapter 1: Internal Network <b>LabNet</b>.</li>
+<li>Start VM → mount ISO Windows 7 → install Windows 7 normal (Next → Next → Finish).</li>
+</ol>
+<h3>4. Konfigurasi Windows 7</h3>
+<ol>
+<li>Masuk Windows 7 → Control Panel → Network and Sharing Center → Change adapter settings.</li>
+<li>Right click Local Area Connection → Properties → Internet Protocol Version 4 (TCP/IPv4) → Properties.</li>
+<li>Pilih <b>Use the following IP address</b>:  
+      <ul>
+<li>IP Address: 192.168.10.20</li>
+<li>Subnet Mask: 255.255.255.0</li>
+<li>Default Gateway: 192.168.10.10</li>
+</ul>
+</li>
+<li>OK → Close.</li>
+</ol>
+<h3>5. Pengujian Koneksi</h3>
+<ul>
+<li><b>Dari Debian:</b>
+<pre><code>ping 192.168.10.20</code></pre>  
+      → harus <b>Reply</b> dari Windows.  
+    </li>
+<li><b>Dari Windows:</b>
+<ol>
+<li>Tekan <b>Windows+R</b> → ketik <code>cmd</code> → Enter.</li>
+<li>Ketik:  
+          <pre><code>ping 192.168.10.10</code></pre>  
+          → harus <b>Reply</b> dari Debian.  
+        </li>
+</ol>
+</li>
+</ul>
+<h2>🔹 Tabel Ringkasan IP</h2>
+<div class="table-wrapper"><table>
+<tr>
+<th>Perangkat</th>
+<th>Interface</th>
+<th>IP Address</th>
+<th>Subnet Mask</th>
+<th>Keterangan</th>
+</tr>
+<tr>
+<td>Debian 10</td>
+<td>enp0s8</td>
+<td>192.168.10.10</td>
+<td>255.255.255.0</td>
+<td>Adapter Internal</td>
+</tr>
+<tr>
+<td>Windows 7</td>
+<td>LAN</td>
+<td>192.168.10.20</td>
+<td>255.255.255.0</td>
+<td>Adapter Internal</td>
+</tr>
+</table></div>
+<h2>🔹 Kesimpulan</h2>
+<p>Pada modul ini siswa sudah berhasil:</p>
+<ul>
+<li>Menginstal Debian 10 dan Windows 7 di VirtualBox.</li>
+<li>Mengatur adapter jaringan Bridge dan Internal.</li>
+<li>Mengkonfigurasi IP static pada Debian dan Windows.</li>
+<li>Menguji koneksi jaringan dengan perintah <code>ping</code></li>
+</ul>
+</body>
+</html>

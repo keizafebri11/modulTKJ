@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modul Praktikum ASJ - Instalasi Windows 7 di VirtualBox</title>
+  <style>
+    /* Global reset & vertical-only scrolling */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: #f7f9fb;
+      color: #222;
+      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 20px;
+      box-sizing: border-box;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    header h1 {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      color: #0f1724;
+    }
+    header p.meta {
+      margin: 6px 0 18px 0;
+      color: #475569;
+      font-size: 14px;
+    }
+
+    h2 { font-size: 18px; color: #0f1724; margin-top: 18px; margin-bottom: 8px; }
+    h3 { font-size: 16px; color: #0f1724; margin-top: 14px; margin-bottom: 6px; }
+
+    p, li { line-height: 1.6; color: #22303f; font-size: 15px; }
+    ul, ol { margin-left: 18px; margin-bottom: 12px; }
+
+    pre, code {
+      background: #f3f6f9;
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+      font-size: 14px;
+      margin: 8px 0;
+    }
+
+    .table-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { padding: 8px 10px; border: 1px solid #e6eef6; text-align: left; font-size: 14px; color: #0f1724; }
+    th { background: #f1f6fb; font-weight: 600; }
+
+    @media (max-width: 720px) {
+      .container { margin: 12px; padding: 14px; border-radius: 10px; }
+      header h1 { font-size: 18px; }
+      h2 { font-size: 16px; }
+      h3 { font-size: 15px; }
+      p, li { font-size: 14px; }
+      pre, code { font-size: 13px; padding: 10px; }
+    }
+
+    .note { display: inline-block; background: #eef2ff; color: #3730a3; padding: 6px 10px; border-radius: 8px; font-size: 13px; margin-top: 6px; }
+    .foot { font-size: 13px; color: #64748b; margin-top: 18px; }
+    
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📘 Modul Praktikum ASJ</h1>
+      <p class="meta"><strong>Topik:</strong> Instalasi Windows 7 di VirtualBox</p>
+    </header>
+
+    <section>
+      <h2>🎯 Tujuan</h2>
+      <p>Siswa mampu menginstal sistem operasi <strong>Windows 7</strong> di VirtualBox dengan konfigurasi dasar yang benar sampai masuk ke desktop.</p>
+    </section>
+
+    <section>
+      <h2>🛠 Alat dan Bahan</h2>
+
+      <h3>1. Alat</h3>
+      <ul>
+        <li>Laptop/PC (RAM minimal 4 GB, disarankan 8 GB).</li>
+        <li>Processor Dual-Core atau lebih.</li>
+        <li>Hard disk kosong minimal 20 GB pada host.</li>
+        <li>Aplikasi <strong>Oracle VirtualBox</strong> (terinstal pada host).</li>
+        <li>Keyboard &amp; mouse.</li>
+      </ul>
+
+      <h3>2. Bahan</h3>
+      <ul>
+        <li>File <strong>ISO Windows 7</strong> (32-bit atau 64-bit sesuai kebutuhan).</li>
+        <li>Kunci lisensi Windows 7 (opsional saat instalasi; bisa diisi nanti).</li>
+        <li>Koneksi internet (untuk mengunduh driver atau update setelah instalasi).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🔹 Persiapan VM (Rekomendasi)</h2>
+      <ul>
+        <li>RAM: 2 GB (minimal 1 GB, 2 GB disarankan untuk performa lebih baik).</li>
+        <li>Hard disk virtual: 20 GB (VDI, Dynamically allocated).</li>
+        <li>Processor: 1 core (2 core jika tersedia).</li>
+        <li>Pastikan file ISO Windows 7 tersedia di host.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🔹 Langkah Instalasi</h2>
+
+      <h3>1. Membuat Virtual Machine Baru</h3>
+      <ol>
+        <li>Buka <strong>VirtualBox</strong> → klik <strong>New</strong>.</li>
+        <li>Isi:<br>
+          <strong>Name:</strong> <code>Win7-Client</code><br>
+          <strong>Type:</strong> Microsoft Windows<br>
+          <strong>Version:</strong> Windows 7 (32-bit/64-bit sesuai ISO) → klik <strong>Next</strong>.
+        </li>
+        <li>Atur <strong>Memory Size</strong> → 2048 MB (2 GB) → <strong>Next</strong>.</li>
+        <li>Pilih <strong>Create a virtual hard disk now</strong> → <strong>Create</strong>.</li>
+        <li>Pilih <strong>VDI (VirtualBox Disk Image)</strong> → <strong>Next</strong>.</li>
+        <li>Pilih <strong>Dynamically allocated</strong> → <strong>Next</strong>.</li>
+        <li>Atur ukuran disk → 20 GB → <strong>Create</strong>.</li>
+      </ol>
+
+      <h3>2. Setting VM</h3>
+      <ol>
+        <li>Klik kanan VM → <strong>Settings</strong>.</li>
+        <li><strong>System → Boot Order</strong>: pastikan <strong>Optical</strong> di atas <strong>Hard Disk</strong>.</li>
+        <li><strong>Storage</strong> → klik ikon CD → pilih file ISO Windows 7.</li>
+        <li><strong>Network</strong> → Adapter 1: pilih <strong>Bridged Adapter</strong> (atau NAT jika hanya butuh koneksi internet).</li>
+      </ol>
+
+      <h3>3. Mulai Instalasi Windows 7</h3>
+      <ol>
+        <li>Klik <strong>Start</strong> pada VM Windows 7.</li>
+        <li>Installer akan boot dari ISO. Jika muncul menu, pilih bahasa, waktu, dan keyboard → klik <strong>Next</strong>.</li>
+        <li>Klik <strong>Install Now</strong>.</li>
+      </ol>
+
+      <h3>4. Konfigurasi Instalasi</h3>
+      <ol>
+        <li>Pilih edisi Windows 7 (mis. Professional 64-bit) → <strong>Next</strong>.</li>
+        <li>Centang <strong>I accept the license terms</strong> → <strong>Next</strong>.</li>
+        <li>Pilih <strong>Custom (advanced)</strong> untuk instalasi bersih.</li>
+        <li>Pilih disk virtual (20 GB) → <strong>Next</strong>. Proses akan menyalin file, expand, instal fitur, dan reboot otomatis beberapa kali.</li>
+      </ol>
+
+      <h3>5. Setup Awal Windows 7</h3>
+      <ol>
+        <li>Masukkan <strong>username</strong> dan <strong>computer name</strong>.</li>
+        <li>Buat <strong>password</strong> (opsional).</li>
+        <li>Masukkan <strong>Product Key</strong> jika ada (atau lewati sementara).</li>
+        <li>Pilih opsi update: <strong>Use recommended settings</strong> direkomendasikan.</li>
+        <li>Atur zona waktu dan tanggal.</li>
+        <li>Pilih lokasi jaringan: <strong>Home network</strong> (atau sesuai kebutuhan).</li>
+      </ol>
+
+      <h3>6. Instal Guest Additions (Sangat Disarankan)</h3>
+      <ol>
+        <li>Setelah masuk desktop, pada menu VirtualBox pilih: <strong>Devices → Insert Guest Additions CD image</strong>.</li>
+        <li>Buka drive CD yang muncul di Windows → jalankan <code>VBoxWindowsAdditions.exe</code>.</li>
+        <li>Ikuti wizard instalasi → restart VM setelah selesai.</li>
+        <li>Manfaat Guest Additions: resolusi otomatis, shared clipboard, shared folders, dan peningkatan performa grafis.</li>
+      </ol>
+
+      <h3>7. Konfigurasi Dasar Setelah Instalasi</h3>
+      <ul>
+        <li>Login ke Windows 7, buka <strong>Device Manager</strong> untuk mengecek driver.</li>
+        <li>Perbarui Windows melalui <strong>Windows Update</strong> (jika koneksi internet tersedia).</li>
+        <li>Install aplikasi tambahan sesuai kebutuhan (browser, utilitas, dsb.).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🔹 Troubleshooting Singkat</h2>
+      <ul>
+        <li>Jika VM tidak boot dari ISO, cek urutan boot di <strong>Settings → System → Boot Order</strong>.</li>
+        <li>Jika jaringan bridged tidak mendapatkan IP, coba ganti ke NAT, atau cek konfigurasi adaptor pada host.</li>
+        <li>Jika Guest Additions gagal instal (error driver), jalankan installer sebagai Administrator dan restart.</li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <p>Ringkasan: Modul ini memandu instalasi Windows 7 di VirtualBox dari pembuatan VM sampai konfigurasi dasar dan pemasangan Guest Additions.</p>
+      <p>— Selesai —</p>
+    </footer>
+  </div>
+</body>
+</html>

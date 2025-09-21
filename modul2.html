@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modul Praktikum ASJ - Instalasi Debian 10 </title>
+  <style>
+    /* Global reset & vertical-only scrolling */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: #fbfbfc;
+      color: #222;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 20px;
+      box-sizing: border-box;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(18, 38, 63, 0.06);
+    }
+
+    header h1 {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      color: #0f1724;
+      display: inline-block;
+    }
+
+    header p.meta {
+      margin: 6px 0 18px 0;
+      color: #475569;
+      font-size: 14px;
+    }
+
+    h2 {
+      font-size: 18px;
+      color: #0f1724;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 16px;
+      color: #0f1724;
+      margin-top: 16px;
+      margin-bottom: 6px;
+    }
+
+    p, li {
+      line-height: 1.6;
+      color: #22303f;
+      font-size: 15px;
+    }
+
+    ul, ol {
+      margin-left: 18px;
+      margin-bottom: 12px;
+    }
+
+    pre, code {
+      background: #f3f6f9;
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+      font-size: 14px;
+      margin: 8px 0;
+    }
+
+    /* Tabel - jika diperlukan */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    th, td {
+      padding: 8px 10px;
+      border: 1px solid #e6eef6;
+      text-align: left;
+      font-size: 14px;
+      color: #0f1724;
+    }
+    th {
+      background: #f1f6fb;
+      font-weight: 600;
+    }
+
+    /* Small screens */
+    @media (max-width: 720px) {
+      .container {
+        margin: 12px;
+        padding: 14px;
+        border-radius: 10px;
+      }
+      header h1 { font-size: 18px; }
+      h2 { font-size: 16px; }
+      h3 { font-size: 15px; }
+      p, li { font-size: 14px; }
+      pre, code { font-size: 13px; padding: 10px; }
+    }
+
+    /* Accessibility improvements */
+    a, button { transition: all .15s ease; }
+    .note {
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .foot {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📘 Modul Praktikum ASJ</h1>
+      <p class="meta"><strong>Topik:</strong> Instalasi Linux Debian 10 di VirtualBox <br> <em>Materi Kelas XI TKJ</em></p>
+    </header>
+
+    <section>
+      <h2>🎯 Tujuan</h2>
+      <p>Siswa mampu menginstal sistem operasi Linux Debian 10 di VirtualBox <strong>.</strong></p>
+    </section>
+
+    <section>
+      <h2>🛠 Alat dan Bahan</h2>
+
+      <h3>1. Alat</h3>
+      <ul>
+        <li><strong>Laptop/PC</strong> (RAM minimal 4 GB, disarankan 8 GB).</li>
+        <li>Processor Dual-Core atau lebih.</li>
+        <li>Hard disk kosong minimal 20 GB pada host.</li>
+        <li>Aplikasi <strong>Oracle VirtualBox</strong> (terinstal pada host).</li>
+        <li>Keyboard &amp; mouse.</li>
+      </ul>
+
+      <h3>2. Bahan</h3>
+      <ul>
+        <li>File <strong>ISO Debian 10 (DVD 1)</strong>.</li>
+        <li>(Opsional) ISO tambahan <em>Debian 10 DVD 2</em>.</li>
+        <li>Koneksi internet untuk update paket (direkomendasikan).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🔹 Persiapan VM (Rekomendasi)</h2>
+      <ul>
+        <li>RAM: 1 GB (minimal) — gunakan 2 GB jika tersedia.</li>
+        <li>Hard disk virtual: 10 GB (VDI, Dynamically allocated).</li>
+        <li>Processor: 1 core (lebih baik 2 core jika host memadai).</li>
+        <li>Pastikan file ISO Debian 10 tersedia di host.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🔹 Langkah Instalasi</h2>
+
+      <h3>1. Membuat Virtual Machine Baru</h3>
+      <ol>
+        <li>Buka <strong>VirtualBox</strong> → klik <strong>New</strong>.</li>
+        <li>Isi:<br>
+          <strong>Name:</strong> <code>Debian-10</code><br>
+          <strong>Type:</strong> Linux<br>
+          <strong>Version:</strong> Debian (64-bit) → klik <strong>Next</strong>.
+        </li>
+        <li>Atur <strong>Memory Size</strong> → 1024 MB → <strong>Next</strong>.</li>
+        <li>Pilih <strong>Create a virtual hard disk now</strong> → <strong>Create</strong>.</li>
+        <li>Pilih <strong>VDI (VirtualBox Disk Image)</strong> → <strong>Next</strong>.</li>
+        <li>Pilih <strong>Dynamically allocated</strong> → <strong>Next</strong>.</li>
+        <li>Atur ukuran disk → 10 GB → <strong>Create</strong>.</li>
+      </ol>
+
+      <h3>2. Setting VM</h3>
+      <ol>
+        <li>Klik kanan VM → <strong>Settings</strong>.</li>
+        <li>Masuk ke <strong>System → Boot Order</strong>: pastikan <strong>Optical</strong> di atas <strong>Hard Disk</strong>.</li>
+        <li>Masuk ke <strong>Storage</strong> → klik ikon CD → pilih file ISO Debian 10.</li>
+        <li>Masuk ke <strong>Network</strong> → Adapter 1: pilih <strong>Bridged Adapter</strong> (agar VM terhubung ke jaringan host).</li>
+      </ol>
+
+      <h3>3. Mulai Instalasi Debian 10</h3>
+      <ol>
+        <li>Klik <strong>Start</strong> pada VM Debian.</li>
+        <li>Pada menu awal installer pilih <strong>Install</strong></li>
+        <li>Pilih bahasa instalasi, lokasi/region, dan layout keyboard.</li>
+      </ol>
+
+      <h3>4. Konfigurasi Dasar pada Installer</h3>
+      <ol>
+        <li>Masukkan <strong>hostname</strong>, contoh: <code>debian10</code>.</li>
+        <li>Domain name: bisa dikosongkan atau isi <code>debian10.com</code>.</li>
+        <li>Buat <strong>root password</strong> (catat dengan aman).</li>
+        <li>Buat <strong>user baru</strong>: <em>Full name</em>, <em>username</em> (mis. <code>student</code>) dan password.</li>
+      </ol>
+
+      <h3>5. Partisi Disk</h3>
+      <ol>
+        <li>Pada pilihan partisi pilih <strong>Guided - use entire disk</strong>.</li>
+        <li>Pilih disk virtual (mis. /dev/sda).</li>
+        <li>Pilih <strong>All files in one partition</strong> (sederhana untuk praktik).</li>
+        <li>Pilih <strong>Finish partitioning and write changes to disk</strong> → konfirmasi <strong>Yes</strong>.</li>
+      </ol>
+
+      <h3>6. Pemilihan Paket (Tasksel)</h3>
+      <p>Pada langkah "Software selection" atau saat muncul  <em> tasksel </em>, pastikan hanya memilih:</p>
+      <ul>
+        <li>✅ <strong>Standard system utilities</strong></li>
+      </ul>
+      <p>JANGAN memilih opsi:</p>
+      <ul>
+        <li>❌ Debian desktop environment</li>
+        <li>❌ GNOME / XFCE atau desktop lainnya</li>
+      </ul>
+
+      <h3>7. Instal GRUB Boot Loader</h3>
+      <ol>
+        <li>Pilih untuk menginstal GRUB pada master boot record → <strong>Yes</strong>.</li>
+        <li>Pilih disk instalasi utama (misalnya <br> <code>/dev/sda</code>).</li>
+        <li>Selesai → klik <strong>Continue</strong> dan VM akan reboot.</li>
+      </ol>
+
+      <h3>8. Login Pertama Kali (CLI)</h3>
+      <ol>
+        <li>Setelah reboot, sistem akan muncul di mode command-line (no GUI).</li>
+        <li>Login menggunakan <strong>username</strong> dan <strong>password</strong> yang dibuat sebelumnya.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>🔹 Konfigurasi Dasar Setelah Instalasi</h2>
+      <ol>
+        <li><strong>Jadi root:</strong>
+          <pre><code>su -</code></pre>
+        </li>
+        <li><strong>Nyalakan DVD 1 dan Update paket:</strong>
+          <pre><code>apt-get update -y  (opsional)</code></pre>
+        </li>
+        <li><strong>Install net-tool:</strong>
+          <pre><code>apt-get install net-tools</code></pre>
+        </li>
+        <li><strong>Cek IP:</strong>
+          <pre><code>ip a<br>
+ atau <br>
+ifconfig</code></pre>
+        </li>
+        <li><strong>Uji koneksi internet:</strong>
+          <pre><code>ping 8.8.8.8<br><br>atau<br><br>ping google.com</code></pre>
+        </li>
+      </ol>
+        → Jika <b>Reply</b> <em><i> artinya debian dapat internet</i></em>
+    </section>
+
+    <section>
+      <h2>🔹 Troubleshooting Singkat</h2>
+      <ul>
+        <li>Jika network bridged tidak mendapatkan IP, coba ganti ke NAT sementara lalu cek koneksi host.</li>
+        <li>Jika installer berhenti meminta DVD2, pastikan DVD1 sudah ter-mount dan pilih opsi untuk tidak menggunakan DVD2 (atau tambahkan repo online jika punya koneksi internet).</li>
+        <li>Jika tidak dapat login sebagai root, cek username/password yang dibuat atau gunakan recovery mode di GRUB untuk reset.</li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <p>Ringkasan: Modul ini memandu instalasi Debian 10 di VirtualBox</p>
+      <p align=center>— Selesai —</p>
+    </footer>
+  </div>
+</body>
+</html>

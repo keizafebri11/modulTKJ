@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+ <html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modul Praktikum ASJ - Menghubungkan MikroTik, Linux Debian 10, dan Windows 7 di VirtualBox</title>
+<style>  
+    body {  
+      font-family: Arial, sans-serif;  
+      margin: 20px;  
+      line-height: 1.6;  
+    }  
+    h1, h2, h3 {  
+      color: #2c3e50;  
+    }  
+    pre, code {  
+      background: #f4f4f4;  
+      padding: 8px;  
+      display: block;  
+      overflow-x: auto;  
+      border-radius: 5px;  
+    }  
+    table {  
+      width: 100%;  
+      border-collapse: collapse;  
+      margin: 15px 0;  
+    }  
+    table, th, td {  
+      border: 1px solid #333;  
+    }  
+    th, td {  
+      padding: 8px;  
+      text-align: left;  
+    }  
+    @media (max-width: 600px) {  
+      body {  
+        margin: 10px;  
+        font-size: 14px;  
+      }  
+      table, th, td {  
+        font-size: 12px;  
+      }  
+    }  
+  
+/* Reset layout agar tidak ada scroll horizontal */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* cegah scroll horizontal */
+}
+
+/* Konten utama */
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  padding: 20px;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* Heading */
+h1, h2, h3 {
+  color: #2c3e50;
+  word-wrap: break-word;
+}
+
+/* Code block dan pre */
+pre, code {
+  background: #f4f4f4;
+  padding: 10px;
+  display: block;
+  overflow-x: auto; /* tetap bisa scroll kalau kodenya panjang */
+  border-radius: 5px;
+  white-space: pre-wrap; /* biar wrap di mobile */
+  word-break: break-word;
+}
+
+/* Tabel responsif */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto; /* hanya tabel yg bisa scroll */
+  -webkit-overflow-scrolling: touch;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+}
+table, th, td {
+  border: 1px solid #333;
+}
+th, td {
+  padding: 8px;
+  text-align: left;
+}
+
+/* Responsif di HP */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+    font-size: 14px;
+  }
+  table, th, td {
+    font-size: 12px;
+  }
+  h1 { font-size: 20px; }
+  h2 { font-size: 18px; }
+  h3 { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<h1>📘 Modul Praktikum ASJ</h1>
+<h2>Menghubungkan MikroTik, Linux Debian 10, dan Windows 7 di VirtualBox</h2> <p><b>Mata Pelajaran:</b> Administrasi Sistem Jaringan (ASJ)<br/>
+<b>Kelas:</b> XI TKJ<br/>
+<b>Tujuan:</b> Siswa mampu membuat dan mengkonfigurasi MikroTik, Debian 10, dan Windows 7 di VirtualBox sehingga dapat saling berkomunikasi serta terhubung ke internet.</p> <h2>🔹 Kompetensi Dasar</h2>
+<ul>
+<li>Menginstal MikroTik RouterOS di VirtualBox.</li>
+<li>Menginstal Linux Debian 10 dan Windows 7 di VirtualBox.</li>
+<li>Mengkonfigurasi jaringan VirtualBox (Bridge &amp; Internal).</li>
+<li>Mengatur DHCP server dan NAT pada Debian.</li>
+<li>Menguji konektivitas jaringan antar VM dan akses SSH dengan PuTTY.</li>
+</ul> <h2>🔹 Topologi</h2>
+<pre>  
+   [Internet]  
+       │  
+   [MikroTik]  
+   ether1 = Bridge (ISP)  
+   ether2 = Internal Network (LabNet)  
+       │  
+   [Debian 10]  
+   enp0s3 = DHCP Client (ke MikroTik)  
+   enp0s8 = 192.168.10.1/24 (ke ClientNet)  
+       │  
+   [Windows 7]  
+   DHCP Client (dapat IP dari Debian)  
+  </pre> <h2>🔹 Langkah Kerja</h2> <h3>1. Persiapan VirtualBox</h3>
+<ul>
+<li>Siapkan ISO: MikroTik RouterOS (ISO), Debian 10 DVD 1 &amp; DVD 2, Windows 7, PuTTY installer.</li>
+<li>Pastikan Winbox sudah diinstal di Windows asli (host).</li>
+</ul> <h3>2. Instalasi MikroTik RouterOS</h3>
+<ol>
+<li>Buat VM baru: Name: <b>MikroTik-CHR</b>, Type: Linux, Version: Other Linux (64-bit).</li>
+<li>RAM: 256 MB, Disk: 2 GB (VDI, Dynamically allocated).</li>
+<li>Mount ISO RouterOS → Start → ikuti proses instalasi.</li>
+<li>Setelah selesai, tekan <b>Power Off</b> VM.</li>
+<li>Masuk ke <b>Settings → System → Boot Order</b>: urutkan Hard Disk paling atas.</li>
+<li>Start kembali → login: <code>admin</code> (tanpa password).</li>
+<li>Jangan konfigurasi di terminal, langsung gunakan Winbox dari Windows host.</li>
+</ol> <h3>3. Konfigurasi MikroTik dengan Winbox</h3>
+<ol>
+<li>Buka Winbox di Windows host → login ke MikroTik via MAC Address.</li>
+<li>Tambahkan DHCP Client di ether1 (ke ISP/Bridge). Pastikan statusnya <b>bound</b>.</li>
+<li>Tambahkan alamat IP untuk ether2:  
+      <pre><code>/ip address add address=192.168.100.1/24 interface=ether2</code></pre>
+</li>
+<li>Aktifkan NAT:  
+      <pre><code>/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade</code></pre>
+</li>
+<li>Setup DHCP server di ether2:  
+      <pre><code>/ip pool add name=dhcp_pool ranges=192.168.100.10-192.168.100.254  
+/ip dhcp-server add name=dhcp1 interface=ether2 address-pool=dhcp_pool lease-time=1h  
+/ip dhcp-server network add address=192.168.100.0/24 gateway=192.168.100.1 dns-server=8.8.8.8</code></pre>
+</li>
+<li>Uji koneksi internet:  
+      <pre><code>ping 8.8.8.8</code></pre>
+</li>
+</ol> <h3>4. Instalasi Debian 10</h3>
+<ol>
+<li>Buat VM baru: Name: <b>Debian-10</b>, Type: Linux, Version: Debian (64-bit).</li>
+<li>RAM: 1024 MB, Disk: 10 GB.</li>
+<li>Adapter 1: Internal Network (LabNet).</li>
+<li>Adapter 2: Internal Network (ClientNet).</li>
+<li>Mount Debian DVD 1 → Start → install Debian (GUI/CLI sesuai arahan).</li>
+</ol> <h3>5. Konfigurasi Debian 10</h3>
+<ol>
+<li>Login sebagai root:  
+      <pre><code>su -</code></pre>
+</li>
+<li><b>Masukkan DVD 1</b> → install net-tools:  
+      <pre><code>apt-get install net-tools</code></pre>
+</li>
+<li><b>Masukkan DVD 2</b> → daftarkan repo:  
+      <pre><code>apt-cdrom add  
+apt-get update</code></pre>  
+      Lalu install:  
+      <pre><code>apt-get install isc-dhcp-server  
+apt-get install iptables-persistent</code></pre>
+</li>
+<li><b>Masukkan kembali DVD 1</b> → install SSH:  
+      <pre><code>apt-get install openssh-server</code></pre>
+</li>
+<li>Edit file konfigurasi jaringan:  
+      <pre><code>nano /etc/network/interfaces</code></pre>  
+      Isi:  
+      <pre><code>  
+# Loopback  
+auto lo  
+iface lo inet loopback  Adapter 1 - DHCP Client (ke MikroTik)
+
+auto enp0s3
+iface enp0s3 inet dhcp
+
+Adapter 2 - Static (ke Windows)
+
+auto enp0s8
+iface enp0s8 inet static
+address 192.168.10.1
+netmask 255.255.255.0
+</code></pre>
+</li>
+<li>Restart jaringan:
+<pre><code>/etc/init.d/networking restart</code></pre>
+</li>
+<li>Konfigurasi DHCP server:
+<pre><code>nano /etc/dhcp/dhcpd.conf</code></pre>
+Isi:
+<pre><code>
+subnet 192.168.10.0 netmask 255.255.255.0 {
+range 192.168.10.10 192.168.10.50;
+option routers 192.168.10.1;
+option domain-name-servers 8.8.8.8;
+}
+</code></pre>
+Atur interface DHCP:
+<pre><code>nano /etc/default/isc-dhcp-server</code></pre>
+Ubah menjadi:
+<pre><code>INTERFACESv4="enp0s8"</code></pre>
+Restart service:
+<pre><code>systemctl restart isc-dhcp-server</code></pre>
+</li>
+<li>Atur NAT:
+<pre><code>iptables -t nat -A POSTROUTING -o enp0s3 -j MASQUERADE</code></pre>
+</li>
+</ol>
+<h3>6. Instalasi Windows 7</h3>
+<ol>
+<li>Buat VM baru: Name: <b>Win7-Client</b>, Type: Microsoft Windows, Version: Windows 7 (64-bit).</li>
+<li>RAM: 1024 MB, Disk: 20 GB.</li>
+<li>Adapter 1: Internal Network (ClientNet).</li>
+<li>Mount ISO Windows 7 → install.</li>
+<li>Set Network Adapter ke DHCP (default).</li>
+<li>Pastikan Windows mendapat IP otomatis dari Debian (192.168.10.x).</li>
+<li>Uji internet dengan membuka browser atau ping 8.8.8.8.</li>
+<li>Install PuTTY dari ISO tambahan → gunakan untuk SSH ke Debian:  
+      <pre><code>Hostname: 192.168.10.1  
+Port: 22  
+Connection type: SSH</code></pre>
+</li>
+<li>Login ke Debian dengan username dan password yang sudah dibuat saat instalasi.</li>
+<li>Setelah masuk Debian lewat PuTTY, cek IP dengan:  
+      <pre><code>ifconfig</code></pre>
+</li>
+<li>Uji koneksi internet dari Debian:  
+      <pre><code>ping 8.8.8.8</code></pre>  
+      → jika reply, berarti Debian sudah terkoneksi internet.  
+    </li>
+</ol>
+<h2>🔹 Tabel Ringkasan IP</h2>
+<div class="table-wrapper"><table>
+<tr>
+<th>Perangkat</th>
+<th>Interface</th>
+<th>IP Address</th>
+<th>Subnet Mask</th>
+<th>Keterangan</th>
+</tr>
+<tr>
+<td>MikroTik</td>
+<td>ether2</td>
+<td>192.168.100.1</td>
+<td>255.255.255.0</td>
+<td>Internal ke Debian</td>
+</tr>
+<tr>
+<td>Debian 10</td>
+<td>enp0s8</td>
+<td>192.168.10.1</td>
+<td>255.255.255.0</td>
+<td>Gateway untuk Windows</td>
+</tr>
+<tr>
+<td>Windows 7</td>
+<td>LAN</td>
+<td>192.168.10.x (DHCP)</td>
+<td>255.255.255.0</td>
+<td>Client</td>
+</tr>
+</table></div> <h2>🔹 Kesimpulan</h2>
+<p>Pada modul ini siswa telah berhasil:</p>
+<ul>
+<li>Menginstal MikroTik RouterOS, Debian 10, dan Windows 7 di VirtualBox.</li>
+<li>Mengkonfigurasi MikroTik via Winbox sebagai sumber internet untuk Debian.</li>
+<li>Menginstal paket Debian dengan berganti DVD sesuai kebutuhan.</li>
+<li>Mengatur Debian sebagai DHCP server dan gateway untuk Windows.</li>
+<li>Membuktikan konektivitas: Windows mendapat IP otomatis, dapat internet, dan bisa SSH ke Debian dengan PuTTY.</li>
+</ul>
+</body>
+</html>
